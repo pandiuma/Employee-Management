@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+</head>
+
+<body>
+    <script>
+        function Employee(name, position, salary) {
+            this.name = name;
+            this.position = position;
+            this.salary = salary;
+            this.increaseSalary = function (percent) {
+                this.salary += this.salary * (percent / 100);
+            };
+        }
+        let employees = [];
+        let addMore = true;
+
+        while (addMore) {
+            let name = prompt("Enter employee name:");
+            let position = prompt("Enter employee position:");
+            let salary = parseFloat(prompt("Enter employee salary:"));
+
+            if (!name || !position || isNaN(salary)) {
+                alert("Invalid input. Please try again.");
+                continue;
+            }
+            let emp = new Employee(name, position, salary);
+            employees.push(emp);
+            let more = prompt("Add another employee? (yes/no)").toLowerCase();
+            if (more !== "yes") {
+                addMore = false;
+            }
+        }
+        let increase = prompt("Do you want to increase all employees' salaries by 10%? (yes/no)").toLowerCase();
+        if (increase === "yes") {
+            employees.forEach(emp => emp.increaseSalary(10));
+        }
+        console.table(employees);
+        alert("Employee data has been logged in the console.");
+    </script>
+</body>
+
+</html>
